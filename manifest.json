@@ -1,0 +1,20 @@
+{
+  "name": "Jimarsys: Enhanced Emarsys Email Edtitor",
+  "version": "1.0",
+  "manifest_version": 3,
+  "description": "Automatically duplicates and formats your email preview to give you a mobile preview plus more!",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": [
+    "https://suite8.emarsys.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://suite8.emarsys.net/bootstrap.php?r=contentBlocks/campaign&session_id=*&id=*"], 
+      "js": ["settings-panel.js", "verticalnav-enhancer.js", "mobile-view.js", "textarea-expand.js", "text-highlighting.js", "color-swatch-manager.js"],
+      "css": ["styles.css", "e-panel--links.css", "e-panels.css"]
+    }
+  ]
+}
